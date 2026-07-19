@@ -1,0 +1,53 @@
+[build-system]
+requires = [
+    "setuptools>=61",
+    "wheel",
+    "torch",
+    "pybind11",
+]
+build-backend = "setuptools.build_meta"
+
+
+[project]
+name = "torchic"
+description = "Small PyTorch utilities: native direction-aware adjusted MSE/MAE losses and pedagogical activation helpers."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "ckirua", email = "aquipongoalgo.dsz@gmail.com" }]
+requires-python = ">=3.14"
+dynamic = ["version"]
+dependencies = [
+    "torch",
+    "numpy",
+]
+
+classifiers = [
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.14",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.8"]
+
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.dynamic]
+version = { attr = "torchic.__about__.__version__" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+src = ["src", "tests", "examples"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
