@@ -1,11 +1,11 @@
-"""Smoke tests for ``torchic.activation.torch_funcs``."""
+"""Smoke tests for ``torch_utils.activation.torch_funcs``."""
 
 from __future__ import annotations
 
 import pytest
 import torch
 
-from torchic.activation import (
+from torch_utils.activation import (
     sigmoid,
     sigmoid_gradient,
     sigmoid_stable,

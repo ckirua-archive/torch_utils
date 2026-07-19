@@ -1,5 +1,5 @@
 """
-Adjusted MSE/MAE losses (SSRN 3973086) — ``nn.Module`` wrappers around ``torchic._losses``.
+Adjusted MSE/MAE losses (SSRN 3973086) — ``nn.Module`` wrappers around ``torch_utils._losses``.
 """
 
 from __future__ import annotations
@@ -8,10 +8,10 @@ import torch
 import torch.nn as nn
 
 try:
-    import torchic._losses as _native
+    import torch_utils._losses as _native
 except ImportError as exc:  # pragma: no cover - exercised when wheel missing ext
     raise ImportError(
-        "torchic._losses native extension is missing. Build with:\n"
+        "torch_utils._losses native extension is missing. Build with:\n"
         "  pip install -e . --no-build-isolation\n"
         "(requires torch and pybind11 in the environment; see docs/INSTALLATION.md)"
     ) from exc

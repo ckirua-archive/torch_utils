@@ -5,7 +5,7 @@
 
 #include "custom_loss_functions.h"
 
-namespace torchic_loss_detail {
+namespace torch_utils_loss_detail {
 
 std::pair<torch::Tensor, torch::Tensor> squeeze_outputs_labels(
     torch::Tensor outputs, torch::Tensor labels) {
@@ -83,46 +83,46 @@ torch::Tensor forward_loss3(
     return mean_reduced(loss);
 }
 
-}  // namespace torchic_loss_detail
+}  // namespace torch_utils_loss_detail
 
 AdjMSELoss1Impl::AdjMSELoss1Impl(double alpha_val) : torch::nn::Module(), alpha(alpha_val) {}
 
 torch::Tensor AdjMSELoss1Impl::forward(torch::Tensor outputs, torch::Tensor labels) {
-    return torchic_loss_detail::forward_loss1(
-        outputs, labels, alpha, torchic_loss_detail::mse_base);
+    return torch_utils_loss_detail::forward_loss1(
+        outputs, labels, alpha, torch_utils_loss_detail::mse_base);
 }
 
 AdjMSELoss2Impl::AdjMSELoss2Impl(double beta_val) : torch::nn::Module(), beta(beta_val) {}
 
 torch::Tensor AdjMSELoss2Impl::forward(torch::Tensor outputs, torch::Tensor labels) {
-    return torchic_loss_detail::forward_loss2(
-        outputs, labels, beta, torchic_loss_detail::mse_base);
+    return torch_utils_loss_detail::forward_loss2(
+        outputs, labels, beta, torch_utils_loss_detail::mse_base);
 }
 
 AdjMSELoss3Impl::AdjMSELoss3Impl(double gamma_val) : torch::nn::Module(), gamma(gamma_val) {}
 
 torch::Tensor AdjMSELoss3Impl::forward(torch::Tensor outputs, torch::Tensor labels) {
-    return torchic_loss_detail::forward_loss3(
-        outputs, labels, gamma, torchic_loss_detail::mse_base);
+    return torch_utils_loss_detail::forward_loss3(
+        outputs, labels, gamma, torch_utils_loss_detail::mse_base);
 }
 
 AdjMAELoss1Impl::AdjMAELoss1Impl(double alpha_val) : torch::nn::Module(), alpha(alpha_val) {}
 
 torch::Tensor AdjMAELoss1Impl::forward(torch::Tensor outputs, torch::Tensor labels) {
-    return torchic_loss_detail::forward_loss1(
-        outputs, labels, alpha, torchic_loss_detail::mae_base);
+    return torch_utils_loss_detail::forward_loss1(
+        outputs, labels, alpha, torch_utils_loss_detail::mae_base);
 }
 
 AdjMAELoss2Impl::AdjMAELoss2Impl(double beta_val) : torch::nn::Module(), beta(beta_val) {}
 
 torch::Tensor AdjMAELoss2Impl::forward(torch::Tensor outputs, torch::Tensor labels) {
-    return torchic_loss_detail::forward_loss2(
-        outputs, labels, beta, torchic_loss_detail::mae_base);
+    return torch_utils_loss_detail::forward_loss2(
+        outputs, labels, beta, torch_utils_loss_detail::mae_base);
 }
 
 AdjMAELoss3Impl::AdjMAELoss3Impl(double gamma_val) : torch::nn::Module(), gamma(gamma_val) {}
 
 torch::Tensor AdjMAELoss3Impl::forward(torch::Tensor outputs, torch::Tensor labels) {
-    return torchic_loss_detail::forward_loss3(
-        outputs, labels, gamma, torchic_loss_detail::mae_base);
+    return torch_utils_loss_detail::forward_loss3(
+        outputs, labels, gamma, torch_utils_loss_detail::mae_base);
 }

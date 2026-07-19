@@ -1,5 +1,5 @@
 /*
- * pybind11 entrypoint for torchic._losses (LibTorch loss ops).
+ * pybind11 entrypoint for torch_utils._losses (LibTorch loss ops).
  */
 
 #include <pybind11/pybind11.h>

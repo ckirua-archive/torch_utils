@@ -5,7 +5,7 @@ from __future__ import annotations
 
 import torch
 
-from torchic.activation import sigmoid, softmax, tanh
+from torch_utils.activation import sigmoid, softmax, tanh
 
 if __name__ == "__main__":
     x = torch.randn(2, 4)

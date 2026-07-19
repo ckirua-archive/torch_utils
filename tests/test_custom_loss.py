@@ -5,7 +5,7 @@ from __future__ import annotations
 import pytest
 import torch
 
-from torchic.losses.custom import (
+from torch_utils.losses.custom import (
     AdjMAELoss1,
     AdjMAELoss2,
     AdjMAELoss3,
@@ -14,7 +14,7 @@ from torchic.losses.custom import (
     AdjMSELoss3,
     get_loss_function,
 )
-from torchic.losses.reference import (
+from torch_utils.losses.reference import (
     AdjMAELoss1Ref,
     AdjMAELoss2Ref,
     AdjMAELoss3Ref,

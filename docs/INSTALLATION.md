@@ -1,4 +1,4 @@
-# Torchic installation and native build
+# torch_utils installation and native build
 
 ## Requirements
 
@@ -17,7 +17,7 @@ pip install torch pybind11 numpy
 pip install -e ".[dev]" --no-build-isolation
 ```
 
-`setup.py` uses `torch.utils.cpp_extension` to compile **`torchic._losses`** from `csrc/`. The build imports `torch`, so isolated metadata-only phases can fail if `torch` is not yet installed; using `--no-build-isolation` after installing `torch` avoids that.
+`setup.py` uses `torch.utils.cpp_extension` to compile **`torch_utils._losses`** from `csrc/`. The build imports `torch`, so isolated metadata-only phases can fail if `torch` is not yet installed; using `--no-build-isolation` after installing `torch` avoids that.
 
 ## CPU vs CUDA PyTorch
 
@@ -27,7 +27,7 @@ pip install -e ".[dev]" --no-build-isolation
 ## Source layout (`csrc`)
 
 - `csrc/losses/custom_loss_functions.{h,cpp}` — LibTorch loss implementations
-- `csrc/bindings/losses_module.cpp` — `PYBIND11_MODULE(_losses, …)` for import `torchic._losses`
+- `csrc/bindings/losses_module.cpp` — `PYBIND11_MODULE(_losses, …)` for import `torch_utils._losses`
 
 `setup.py` passes **absolute** `include_dirs` for `csrc/losses` and `csrc/bindings` so the ninja step finds `custom_loss_functions.h` when the build cwd is a temp directory. Extension **sources** must stay as paths relative to the repo root (setuptools rejects absolute source paths).
 
@@ -40,9 +40,9 @@ pip install -e ".[dev]" --no-build-isolation
 - **Headers** are used at **compile time** (`-I/path/to/include`). They are not linked.
 - **Libraries** (`.so` / `.a`) are used at **link time** (`-L…`, `-l…`) and, for shared libs, at **run time** (`LD_LIBRARY_PATH`, `rpath`, or system lib dirs).
 
-If you install artifacts under e.g. `/opt/torchic` with `include/` and `lib/`, downstream C++ projects should point the compiler and linker at those prefixes. The Python wheel places `torchic/_losses*.so` inside the `torchic` package directory.
+If you install artifacts under e.g. `/opt/torch_utils` with `include/` and `lib/`, downstream C++ projects should point the compiler and linker at those prefixes. The Python wheel places `torch_utils/_losses*.so` inside the `torch_utils` package directory.
 
 ## Troubleshooting
 
 - **`ModuleNotFoundError: torch` during `pip install`**: install `torch` first, then `pip install -e . --no-build-isolation`.
-- **ImportError for `torchic._losses`**: rebuild after clean (`pip install -e . --no-build-isolation` or `python setup.py build_ext --inplace` from repo root with `PYTHONPATH=src`).
+- **ImportError for `torch_utils._losses`**: rebuild after clean (`pip install -e . --no-build-isolation` or `python setup.py build_ext --inplace` from repo root with `PYTHONPATH=src`).

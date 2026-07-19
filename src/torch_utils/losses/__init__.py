@@ -1,6 +1,6 @@
 """Loss modules (native-backed where available)."""
 
-from torchic.losses.custom import (
+from torch_utils.losses.custom import (
     LOSS_FUNCTIONS,
     AdjMAELoss1,
     AdjMAELoss2,

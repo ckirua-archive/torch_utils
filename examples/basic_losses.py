@@ -5,7 +5,7 @@ from __future__ import annotations
 
 import torch
 
-from torchic.losses.custom import (
+from torch_utils.losses.custom import (
     AdjMAELoss1,
     AdjMSELoss1,
     AdjMSELoss2,

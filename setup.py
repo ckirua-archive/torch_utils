@@ -1,4 +1,4 @@
-"""setuptools entrypoint: Python package under ``src/`` + LibTorch extension ``torchic._losses``."""
+"""setuptools entrypoint: Python package under ``src/`` + LibTorch extension ``torch_utils._losses``."""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ _CSRC_BINDINGS = os.path.join(_ROOT, "csrc", "bindings")
 
 ext_modules = [
     cpp_extension.CppExtension(
-        name="torchic._losses",
+        name="torch_utils._losses",
         sources=[
             "csrc/bindings/losses_module.cpp",
             "csrc/losses/custom_loss_functions.cpp",
@@ -27,7 +27,7 @@ ext_modules = [
 setup(
     packages=find_packages(where="src"),
     package_dir={"": "src"},
-    package_data={"torchic": ["py.typed"]},
+    package_data={"torch_utils": ["py.typed"]},
     ext_modules=ext_modules,
     cmdclass={"build_ext": cpp_extension.BuildExtension},
 )

@@ -9,7 +9,7 @@ build-backend = "setuptools.build_meta"
 
 
 [project]
-name = "torchic"
+name = "torch_utils"
 description = "Small PyTorch utilities: native direction-aware adjusted MSE/MAE losses and pedagogical activation helpers."
 readme = "README.md"
 license = "MIT"
@@ -38,7 +38,7 @@ include-package-data = true
 where = ["src"]
 
 [tool.setuptools.dynamic]
-version = { attr = "torchic.__about__.__version__" }
+version = { attr = "torch_utils.__about__.__version__" }
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

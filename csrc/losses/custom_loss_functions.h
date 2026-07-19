@@ -1,15 +1,15 @@
 /*
- * Custom loss functions (LibTorch) — declarations for torchic native losses.
+ * Custom loss functions (LibTorch) — declarations for torch_utils native losses.
  */
 
-#ifndef TORCHIC_LOSSES_CUSTOM_LOSS_FUNCTIONS_H
-#define TORCHIC_LOSSES_CUSTOM_LOSS_FUNCTIONS_H
+#ifndef TORCH_UTILS_LOSSES_CUSTOM_LOSS_FUNCTIONS_H
+#define TORCH_UTILS_LOSSES_CUSTOM_LOSS_FUNCTIONS_H
 
 #include <utility>
 
 #include <torch/torch.h>
 
-namespace torchic_loss_detail {
+namespace torch_utils_loss_detail {
 
 std::pair<torch::Tensor, torch::Tensor> squeeze_outputs_labels(
     torch::Tensor outputs, torch::Tensor labels);
@@ -43,7 +43,7 @@ torch::Tensor forward_loss2(
 torch::Tensor forward_loss3(
     torch::Tensor outputs, torch::Tensor labels, double gamma, BaseLossFn base_fn);
 
-}  // namespace torchic_loss_detail
+}  // namespace torch_utils_loss_detail
 
 class AdjMSELoss1Impl : public torch::nn::Module {
 public:
@@ -105,4 +105,4 @@ public:
 
 TORCH_MODULE(AdjMAELoss3);  // C++ holder; Python binds AdjMAELoss3Impl via shared_ptr.
 
-#endif  // TORCHIC_LOSSES_CUSTOM_LOSS_FUNCTIONS_H
+#endif  // TORCH_UTILS_LOSSES_CUSTOM_LOSS_FUNCTIONS_H
